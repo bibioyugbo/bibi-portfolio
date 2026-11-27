@@ -1,113 +1,95 @@
-import popSpace from "../../../assets/images/popspace-img.png"
-import dateOrDisaster from "../../../assets/images/date-or-disaster.png"
-import chessGame from "../../../assets/images/chess-game.png"
-import twitterMock from "../../../assets/images/twitter-pic.png"
-import todoApp from "../../../assets/images/todo-app.png"
-import netflixClone from "../../../assets/images/netflix.png"
-
-
-
-
-
+import {AnimatePresence, LayoutGroup, motion} from "framer-motion";
+import {useState} from "react";
+import {projects, type Project} from "../../../data/projects.ts";
+import ProjectGallery from "./ProjectGallery.tsx";
+import {GalleryIcon, GithubIcon, LiveIcon} from "./ProjectIcons.tsx";
 
 interface WebDevLandingProps{
     lightMode?:boolean
 }
 
 export default function WebDevLanding({lightMode}:WebDevLandingProps){
+    const [openProject, setOpenProject] = useState<Project | null>(null);
 
-    const lightTheme = "text-black border-2 border-gray-400"
-
-    const webProjects = [
-
-        {
-            name: "Chess Multiplayer Game",
-            description: "Two player chess game that can be simulated with two different web browsers",
-            src: chessGame,
-            liveDemo: "https://interactive-chess-game.netlify.app",
-            github: "https://github.com/bibioyugbo/MultiplayerChessGame",
-            stackUsed: ["React","Node.js","MUIv6","CSS"]
-
-        },
-        {
-            name: "Popspace Social Media App",
-            description: "Space for connecting all creatives all over the world for collaborations ad paid gigs. Picture LinkedIn and Instagram have a baby ",
-            src:popSpace,
-            liveDemo: "https://popspace.netlify.app/",
-            stackUsed: ["Next.js","Typescript","HTML","Tailwind"]
-        },
-        {
-            name: "X Re-imagined",
-            description: "Cloned section of X with experimental features such as speech to tweet feature and mass block feature",
-            src: twitterMock,
-            liveDemo: "https://x-reimagined.netlify.app/",
-            github: "https://github.com/bibioyugbo/twitter-mass-block-feature",
-            stackUsed: ["React","HTML","CSS"]
-        },
-        {
-            name: "To-do Application",
-            description: "NodeJs application to keep track of user-specific tasks",
-            src: todoApp,
-            liveDemo: "https://todo-app-jcr3.onrender.com",
-            github: "https://github.com/bibioyugbo/todo-app",
-            stackUsed: ["Ejs","Node.js","CSS","Javascript"]
-        },
-        {
-            name: "Date or Disaster",
-            description: "A fun dating question game that decides whether your match is a perfect date or a total disaster, based on the answers you choose",
-            src: dateOrDisaster,
-            liveDemo: "https://date-or-disaster.netlify.app/",
-            github: "https://twitter-additional-features.netlify.app/",
-            stackUsed: ["React","Tailwind", "Node.js"]
-        },
-        {
-            name: "Netflix Clone",
-            description: "A responsive replica of Netflix's landing page, built to showcase modern UI design, layout precision, and responsive styling",
-            src: netflixClone,
-            liveDemo: "https://todo-app-jcr3.onrender.com",
-            github: "https://github.com/bibioyugbo/netflix_clone2",
-            stackUsed: ["Vue","HTML","CSS"]
-        },
-    ]
+    const iconColor = lightMode ? "#000" : "#fff";
 
     return(
-        <>
-            <div className={"p-5"}>
+        <LayoutGroup>
+            <div className={"p-3 sm:p-5"}>
                 <div className={`${lightMode? "text-gray-400":"text-white"} text-center`}>
                     /projects
                 </div>
-                <div className="grid grid-cols-1 gap-5 md:grid-cols-2 mt-6 mb-2 xl:grid-cols-3  md:gap-10">
-                    {webProjects.map((project, index)=>{
-                        return (
-                            <div data-aos="fade-in"  key={index} className={`rounded-xl p-4 ${lightMode?lightTheme:"bg-gray-800"}`}>
-                                <img  className={" mb-3 rounded-xl w-full"} src={project.src} alt={""}/>
-                                <div className={"flex gap-5 items-center"}>
-                                    <div>
-                                        <div className={"text-[20px] xl:text-2xl "}>{project.name}</div>
-                                        <div className={"text-sm my-3  max-w-[300px]"}>{project.description}</div>
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3 mt-6 mb-2 md:gap-8">
+                    {projects.map((project)=>(
+                        <div
+                            data-aos="fade-in"
+                            key={project.id}
+                            className={`flex flex-col rounded-xl p-3 sm:p-4 ${lightMode ? "text-black border-2 border-gray-400" : "bg-gray-800"}`}
+                        >
+                            <button
+                                type="button"
+                                onClick={() => setOpenProject(project)}
+                                aria-label={`View ${project.name} screenshots`}
+                                className="button-hover group relative mb-3 block w-full"
+                            >
+                                <motion.div
+                                    layoutId={`project-media-${project.id}`}
+                                    className="relative aspect-[16/10] w-full overflow-hidden bg-black"
+                                    style={{borderRadius: 12}}
+                                    transition={{type: "spring", stiffness: 260, damping: 32}}
+                                >
+                                    <img
+                                        src={project.images[0]}
+                                        alt={`${project.name} preview`}
+                                        loading="lazy"
+                                        className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                                    />
+                                </motion.div>
+                            </button>
 
-                                        <div className={"flex flex-wrap gap-2"}>
-                                            {project.stackUsed? project.stackUsed.map((item, index)=>{
-                                                return(
+                            <div className="flex flex-1 flex-col">
+                                <div className="text-lg sm:text-xl xl:text-2xl font-bold">{project.name}</div>
+                                <div className={`mt-1 text-sm ${lightMode ? "text-gray-600" : "text-gray-300"}`}>{project.tagline}</div>
 
-                                                    <div key={index} className={` ${lightMode?"bg-black text-white":"bg-gray-400" }  mt-2 text-sm rounded-md w-fit p-1`}>{item}</div>
-                                                )
-                                            }):""}
-                                        </div>
-
+                                <div className="mt-auto flex items-end justify-between gap-3 pt-3">
+                                    <div className={"flex flex-wrap gap-2"}>
+                                        {project.stack.map((item)=>(
+                                            <div key={item} className={`${lightMode?"bg-black text-white":"bg-gray-400"} text-xs sm:text-sm rounded-md w-fit px-1.5 py-1`}>{item}</div>
+                                        ))}
                                     </div>
-                                    <div className={"flex items-center justify-center gap-3"}>
-                                        {project.github && <a target="_blank" className={"hover:scale-115 transition-transform"} rel="noopener noreferrer" href={project.github}>   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 12 12"><path fill={`${lightMode? '#000':'#fff'}`} d="M2 12h2v-1H3v-1H2V9H1V8h1v1h1v1h1V9h1V8H3V7H2V4h1V2h1v1h3V2h1v2h1v3H8v1H6v1h1v3h2v-1h1v-1h1V3h-1V2H9V1H2v1H1v1H0v7h1v1h1Zm0 0"/></svg></a>}
-                                        <a className={"hover:scale-115 transition-transform"}  target="_blank" rel="noopener noreferrer" href={project.liveDemo}><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24"><path fill="none" stroke={`${lightMode? '#000':'#fff'}`} stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6m-7 1l9-9m-5 0h5v5"/></svg></a>
+                                    <div className={"flex shrink-0 items-center gap-3"}>
+                                        <button
+                                            type="button"
+                                            onClick={() => setOpenProject(project)}
+                                            aria-label={`More about ${project.name}`}
+                                            title="More photos & details"
+                                            className={"button-hover hover:scale-115 transition-transform"}
+                                        >
+                                            <GalleryIcon color={iconColor}/>
+                                        </button>
+                                        {project.github && (
+                                            <a target="_blank" rel="noopener noreferrer" href={project.github} aria-label={`${project.name} on GitHub`} className={"button-hover hover:scale-115 transition-transform"}>
+                                                <GithubIcon color={iconColor}/>
+                                            </a>
+                                        )}
+                                        {project.liveDemo && (
+                                            <a target="_blank" rel="noopener noreferrer" href={project.liveDemo} aria-label={`${project.name} live site`} className={"button-hover hover:scale-115 transition-transform"}>
+                                                <LiveIcon color={iconColor}/>
+                                            </a>
+                                        )}
                                     </div>
                                 </div>
                             </div>
-                        )
-                    })}
+                        </div>
+                    ))}
                 </div>
             </div>
 
-
-        </>
+            <AnimatePresence>
+                {openProject && (
+                    <ProjectGallery key={openProject.id} project={openProject} onClose={() => setOpenProject(null)}/>
+                )}
+            </AnimatePresence>
+        </LayoutGroup>
     )
 }

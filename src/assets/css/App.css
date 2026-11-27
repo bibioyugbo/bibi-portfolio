@@ -54,34 +54,47 @@ html{
 }
 
 .cloud-button {
-    background: #fff;
-    /*color: #000;*/
-    padding: 1rem 1rem;
-    font-size: 1.5rem;
-    border-radius: 9999px;         /* 💡 extra round for cloud feel */
-    box-shadow:
-            -30px -20px 0 #fff,
-            40px -5px 0 #fff,
-            70px -10px 0 #fff,
-            -50px 20px 0 #fff,
-            60px 30px 0 #fff,
-            30px -35px 0 #fff,
-            0 35px 0 #fff;
     position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: clamp(190px, 34vw, 340px);
+    margin-top: 1rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    -webkit-tap-highlight-color: transparent;
 }
-.cloud-button:hover {
-    cursor: pointer;
-    background-color: #f0f0f0;
-    box-shadow:
-            -30px -20px 0 #f0f0f0,
-            40px -5px 0 #f0f0f0,
-            70px -10px 0 #f0f0f0,
-            -50px 20px 0 #f0f0f0,
-            60px 30px 0 #f0f0f0,
-            30px -35px 0 #f0f0f0,
-            0 35px 0 #f0f0f0;
-    transform: translateY(-2px);
-    transition: all 0.2s ease;
+.cloud-button > .cloud-svg,
+.cloud-button > .cloud-label {
+    grid-area: 1 / 1;
+}
+.cloud-svg {
+    filter: drop-shadow(0 10px 14px rgba(30, 64, 140, 0.25));
+    transition: filter 0.35s ease;
+}
+.cloud-label {
+    position: relative;
+    z-index: 1;
+    margin-top: 12%;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    font-size: clamp(1.4rem, 3.4vw, 2.2rem);
+    color: #3b82f6;
+    transition: color 0.3s ease, letter-spacing 0.3s ease;
+    pointer-events: none;
+}
+.cloud-button:hover .cloud-svg,
+.cloud-button:focus-visible .cloud-svg {
+    filter: drop-shadow(0 0 22px rgba(255, 255, 255, 0.95)) drop-shadow(0 16px 22px rgba(30, 64, 140, 0.3));
+}
+.cloud-button:hover .cloud-label,
+.cloud-button:focus-visible .cloud-label {
+    color: #1d4ed8;
+    letter-spacing: 0.12em;
+}
+.cloud-button:focus-visible {
+    outline: none;
 }
 .start-background{
     display:flex;
@@ -91,13 +104,16 @@ html{
     align-items: center;
     background-size: cover;
     background-image: url("/src/assets/images/windows-bliss.webp");
+    background-position: center;
     background-repeat: no-repeat;
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: hidden;
 
 }
 .button-hover:hover {
-    cursor: url('/src/assets/images/hovered-cursor.svg'), auto;
+    cursor: url('/src/assets/images/hovered-cursor.svg'), pointer;
 }
 .no-cursor::after {
     display: none !important;
