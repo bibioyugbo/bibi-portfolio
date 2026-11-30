@@ -13,7 +13,7 @@ interface CloudButtonProps {
  * background: puffy white top lit from above, cool blue-grey underside,
  * and wispy edges from a turbulence filter.
  */
-export default function CloudButton({label = "start", onClick, inert}: CloudButtonProps) {
+export default function CloudButton({label = "Enter", onClick, inert}: CloudButtonProps) {
     const uid = useId().replace(/:/g, "");
     const body = `cloud-body-${uid}`;
     const wisp = `cloud-wisp-${uid}`;
@@ -67,7 +67,7 @@ export default function CloudButton({label = "start", onClick, inert}: CloudButt
                 <span className="cloud-label">
                 <span className="cloud-label-text">{label}</span>
                 <span className="cloud-label-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <svg viewBox="0 0 24 24" width="0.75em" height="0.75em" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M5 12h14M13 6l6 6-6 6"/>
                     </svg>
                 </span>
@@ -92,7 +92,7 @@ export default function CloudButton({label = "start", onClick, inert}: CloudButt
             <span className="cloud-label">
                 <span className="cloud-label-text">{label}</span>
                 <span className="cloud-label-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <svg viewBox="0 0 24 24" width="0.75em" height="0.75em" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M5 12h14M13 6l6 6-6 6"/>
                     </svg>
                 </span>
