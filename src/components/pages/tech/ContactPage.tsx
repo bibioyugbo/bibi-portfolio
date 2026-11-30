@@ -58,7 +58,7 @@ export default function ContactPage({lightMode}:ContactPageProps){
                                <a className={!lightMode? "mb-1":""} target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/obehioye-oyugbo-022107216/">
                                    <img src={lightMode? linkedIn2:linkedIn} height={25} width={25} alt="" />
                                </a>
-                               <a target="_blank" rel="noopener noreferrer"  href="https://www.instagram.com/bibioxox/">
+                               <a target="_blank" rel="noopener noreferrer"  href="https://www.instagram.com/bibi.builds/">
                                    <img src={lightMode?instaImg2:instaImg} height={25} width={25} className="sm:h-[25px] sm:w-[25px]" alt="" />
                                </a>
                                <a target="_blank" rel="noopener noreferrer"  href="https://wa.me/2348112931975?text=Hello%20Obehioye%2C%20I%20saw%20your%20work!
