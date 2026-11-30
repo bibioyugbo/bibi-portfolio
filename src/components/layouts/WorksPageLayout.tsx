@@ -21,10 +21,10 @@ export default function WorksPageLayout({...props}:WorksPageLayoutProps){
 
     return(
         <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: 50 }}
-            transition={{ duration: 0.4 }}
+            initial={{ scale: 0.96, y: 24 }}
+            animate={{ scale: 1, y: 0 }}
+            transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+            style={{ transformOrigin: "50% 0%" }}
         >
 
             <div className={`rounded-md  p-4 ${lightMode? lightTheme: "bg-black text-white border-white border-2 "}  flex flex-col w-full    text-2xl font-mono`}>
