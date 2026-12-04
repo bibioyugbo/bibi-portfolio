@@ -1,6 +1,6 @@
 import {AnimatePresence, motion} from "framer-motion";
 import {useEffect, useState} from "react";
-import CloudButton from "./CloudButton.tsx";
+import EnterButton from "./EnterButton.tsx";
 
 const landingRoles = [
     { text: "a Frontend Engineer", color: "text-pink-400", border: "border-pink-400", bg: "bg-pink-400" },
@@ -46,7 +46,7 @@ export default function LandingScene({onStart, initialIndex = 0}: LandingScenePr
                     </motion.span>
                 </AnimatePresence>
             </div>
-            <CloudButton inert={isStatic} onClick={() => onStart?.(index)}/>
+            <EnterButton inert={isStatic} onClick={() => onStart?.(index)}/>
         </div>
     );
 }
